@@ -1,0 +1,15 @@
+---
+country: "China"
+peoples: ""
+subnational_division: "Xinjiang"
+first_eaten: "2026-01-10"
+first_where: "Meet up noodle"
+food_type: "food"
+international_region: ""
+tags:
+  - food
+media_type: food
+---
+%% Paste a photo of the dish below — the first image becomes the cover. %%
+
+![[dapanji.png]]

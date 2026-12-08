@@ -1,0 +1,37 @@
+---
+type: movie
+subType: ""
+title: The Big Short
+englishTitle: The Big Short
+year: "2015"
+dataSource: OMDbAPI
+url: https://www.imdb.com/title/tt1596363/
+id: tt1596363
+plot: In 2006-2007 a group of investors bet against the United States mortgage market. In their research, they discover how flawed and corrupt the market is.
+genres:
+  - Biography
+  - Comedy
+  - Drama
+director:
+  - Adam McKay
+writer:
+  - Charles Randolph
+  - Adam McKay
+  - Michael Lewis
+studio:
+  - N/A
+duration: 130 min
+onlineRating: 7.8
+actors:
+  - Christian Bale
+  - Steve Carell
+  - Ryan Gosling
+image: https://m.media-amazon.com/images/M/MV5BZDZkNDQ3YjktYjBlZC00YTY1LTgxOGYtY2RhMWFhZmNkZGY3XkEyXkFqcGc@._V1_SX300.jpg
+released: true
+streamingServices: []
+premiere: 12/23/2015
+watched: false
+lastWatched: ""
+personalRating: 0
+tags: mediaDB/tv/movie
+---

@@ -1,0 +1,17 @@
+---
+country: "Norway"
+peoples: ""
+subnational_division: ""
+first_eaten: "2026-08-30"
+first_where: "Surdyk's"
+food_type: "food"
+international_region: ""
+tags:
+  - food
+media_type: food
+---
+%% Paste a photo of the dish below — the first image becomes the cover. %%
+
+Gyetost variety
+
+![[gyetost.png]]

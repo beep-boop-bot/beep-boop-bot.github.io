@@ -23,6 +23,9 @@ import Breadcrumbs from "./Breadcrumbs"
 import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
+import Menu from "./Menu"
+import MediaEntry from "./pages/MediaEntry"
+import MediaList from "./pages/MediaList"
 
 export {
   ArticleTitle,
@@ -50,4 +53,7 @@ export {
   Comments,
   Flex,
   ConditionalRender,
+  Menu,
+  MediaEntry,
+  MediaList,
 }
