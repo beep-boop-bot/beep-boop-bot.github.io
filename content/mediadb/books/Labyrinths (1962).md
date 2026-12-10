@@ -20,4 +20,5 @@ read: false
 lastRead: ""
 personalRating: 0
 tags: mediaDB/book
+country: Argentina
 ---
