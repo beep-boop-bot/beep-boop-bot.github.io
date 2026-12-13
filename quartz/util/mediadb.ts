@@ -6,6 +6,7 @@ export const MEDIADB_FOLDER = "mediadb"
 
 export const CATEGORY_LABELS: Record<string, string> = {
   books: "Books",
+  music: "Music",
   food: "Food",
   manga: "Manga",
   movies: "Movies",
@@ -42,6 +43,7 @@ const SOURCE_NAMES: Record<string, string> = {
   "MALAPI Manga": "MyAnimeList",
   OMDbAPI: "IMDb",
   OpenLibraryAPI: "Open Library",
+  "MusicBrainz API": "MusicBrainz",
 }
 
 export function sourceName(dataSource: unknown): string {
@@ -116,6 +118,12 @@ const COMMON_TAIL: FieldSpec[] = [
 ]
 
 export const FIELD_SPECS: Record<string, FieldSpec[]> = {
+  musicRelease: [
+    field("artists", "Artists"),
+    field("genres", "Genres"),
+    field("language", "Language"),
+    rating("personalRating", "My rating"),
+  ],
   food: [
     field("food_type", "Type"),
     field("peoples", "Peoples"),
@@ -159,6 +167,18 @@ export const FIELD_SPECS: Record<string, FieldSpec[]> = {
     field("streamingServices", "Streaming"),
     ...COMMON_TAIL,
   ],
+}
+
+/** Types whose `subType` (e.g. "Single", "Album") is shown unlabelled beside the year */
+const SHOWN_SUBTYPES = new Set(["musicRelease"])
+
+/** Year line for the entry header, e.g. "Single · 2025" */
+export function yearLine(fm: Frontmatter): string | undefined {
+  const parts = [
+    SHOWN_SUBTYPES.has(String(fm.type)) && !isEmpty(fm.subType) ? String(fm.subType) : undefined,
+    isEmpty(fm.year) ? undefined : String(fm.year),
+  ].filter((p): p is string => p !== undefined)
+  return parts.length ? parts.join(" · ") : undefined
 }
 
 export function fieldsFor(fm: Frontmatter): [string, string][] {

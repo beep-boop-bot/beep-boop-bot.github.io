@@ -35,6 +35,42 @@
       "dateOrigin": {
         "kind": "ask"
       }
+    },
+    {
+      "id": "872d3943-661e-4f3f-8d13-9bfa1aa82984",
+      "name": "music",
+      "type": "Template",
+      "command": true,
+      "templatePath": "templates/music.md",
+      "fileNameFormat": {
+        "enabled": false,
+        "format": ""
+      },
+      "discoverExistingNotesBeforeCreate": false,
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "content/mediadb/music"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "copyLinkToClipboard": false,
+      "openFile": false,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      },
+      "dateOrigin": {
+        "kind": "ask"
+      }
     }
   ],
   "inputPrompt": "single-line",

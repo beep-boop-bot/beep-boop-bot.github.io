@@ -3,7 +3,15 @@ import { Root } from "hast"
 import { htmlToJsx } from "../../util/jsx"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
 import { FullSlug } from "../../util/path"
-import { countriesOf, coverUrl, fieldsFor, isEmpty, mapLink, sourceName } from "../../util/mediadb"
+import {
+  countriesOf,
+  coverUrl,
+  fieldsFor,
+  isEmpty,
+  mapLink,
+  sourceName,
+  yearLine,
+} from "../../util/mediadb"
 import { flagEmoji } from "../../util/countries"
 import style from "../styles/mediaEntry.scss"
 
@@ -48,7 +56,7 @@ const MediaEntry: QuartzComponent = ({ fileData, tree }: QuartzComponentProps) =
           {englishTitle && englishTitle !== title && (
             <p class="media-entry-subtitle">{englishTitle}</p>
           )}
-          {!isEmpty(fm.year) && <p class="media-entry-year">{String(fm.year)}</p>}
+          {yearLine(fm) && <p class="media-entry-year">{yearLine(fm)}</p>}
           {(fields.length > 0 || countries.length > 0 || unknownCountries.length > 0) && (
             <dl class="media-entry-fields">
               {(countries.length > 0 || unknownCountries.length > 0) && (
