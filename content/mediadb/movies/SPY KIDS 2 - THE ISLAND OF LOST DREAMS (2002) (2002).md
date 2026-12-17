@@ -29,4 +29,5 @@ lastWatched: ""
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States
+letterboxd: "https://boxd.it/1Yyo"
 ---

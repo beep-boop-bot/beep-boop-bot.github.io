@@ -1,5 +1,5 @@
 {
-  "OMDbKeyId": "",
+  "OMDbKeyId": "omdb-api-key",
   "TMDBKeyId": "",
   "IGDBClientId": "",
   "IGDBClientSecret": "",

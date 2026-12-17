@@ -9,6 +9,8 @@ import { MediaMap } from "../MediaMap"
 import mapStyle from "../styles/mediaMap.scss"
 // @ts-ignore
 import mapScript from "../scripts/mediaMap.inline"
+// @ts-ignore
+import coverScript from "../scripts/mediaCover.inline"
 import {
   MEDIADB_FOLDER,
   categoryLabel,
@@ -116,6 +118,6 @@ const MediaList: QuartzComponent = ({ fileData, allFiles, tree }: QuartzComponen
 }
 
 MediaList.css = concatenateResources(style, mapStyle)
-MediaList.afterDOMLoaded = mapScript
+MediaList.afterDOMLoaded = concatenateResources(mapScript, coverScript)
 
 export default (() => MediaList) satisfies QuartzComponentConstructor

@@ -14,6 +14,8 @@ import {
 } from "../../util/mediadb"
 import { flagEmoji } from "../../util/countries"
 import style from "../styles/mediaEntry.scss"
+// @ts-ignore
+import coverScript from "../scripts/mediaCover.inline"
 
 const CREDIT = /^\[(Written by|Source:)[^\]]*\]$/i
 
@@ -108,5 +110,6 @@ const MediaEntry: QuartzComponent = ({ fileData, tree }: QuartzComponentProps) =
 }
 
 MediaEntry.css = style
+MediaEntry.afterDOMLoaded = coverScript
 
 export default (() => MediaEntry) satisfies QuartzComponentConstructor

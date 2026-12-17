@@ -21,4 +21,5 @@ lastRead: ""
 personalRating: 0
 tags: mediaDB/book
 country: Ethiopia
+storygraph: "9781641296663"
 ---

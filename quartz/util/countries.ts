@@ -75,7 +75,7 @@ const TABLE: [string, string, string, ...string[]][] = [
   ["Gabon", "266", "GA"],
   ["Gambia", "270", "GM", "The Gambia"],
   ["Georgia", "268", "GE"],
-  ["Germany", "276", "DE"],
+  ["Germany", "276", "DE", "West Germany", "East Germany", "Federal Republic of Germany"],
   ["Ghana", "288", "GH"],
   ["Greece", "300", "GR"],
   ["Grenada", "308", "GD"],

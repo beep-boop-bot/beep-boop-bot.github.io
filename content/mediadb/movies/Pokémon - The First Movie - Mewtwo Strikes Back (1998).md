@@ -35,4 +35,5 @@ lastWatched: ""
 personalRating: 0
 tags: mediaDB/tv/movie
 country: Japan
+letterboxd: "https://boxd.it/1WLA"
 ---

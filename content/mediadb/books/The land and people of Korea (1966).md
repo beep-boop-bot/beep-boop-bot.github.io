@@ -21,4 +21,5 @@ lastRead: ""
 personalRating: 0
 tags: mediaDB/book
 country: South Korea
+storygraph: "9780060216481"
 ---
