@@ -28,7 +28,7 @@ released: true
 streamingServices: []
 premiere: 03/09/2001
 watched: false
-lastWatched: ""
+lastWatched: "2023-10-05"
 personalRating: 0
 tags: mediaDB/tv/movie
 country:

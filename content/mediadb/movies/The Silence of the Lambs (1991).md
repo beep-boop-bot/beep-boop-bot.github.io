@@ -30,7 +30,7 @@ released: true
 streamingServices: []
 premiere: 02/14/1991
 watched: false
-lastWatched: ""
+lastWatched: "2026-04-30"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

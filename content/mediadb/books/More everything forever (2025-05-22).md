@@ -49,7 +49,7 @@ isbn: "1668647966"
 isbn13: "9781668647967"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-09-05"
 personalRating: 0
 tags: mediaDB/book
 ---

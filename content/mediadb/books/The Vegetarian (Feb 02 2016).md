@@ -40,7 +40,7 @@ isbn: "0553448196"
 isbn13: "9780553448191"
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-12-14"
 personalRating: 0
 tags: mediaDB/book
 country: South Korea

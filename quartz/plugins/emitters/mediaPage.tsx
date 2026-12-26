@@ -7,7 +7,7 @@ import { ProcessedContent, QuartzPluginData, defaultProcessedContent } from "../
 import { FullPageLayout } from "../../cfg"
 import { FullSlug, pathToRoot } from "../../util/path"
 import { sharedPageComponents } from "../../../quartz.layout"
-import { ArticleTitle, MediaEntry, MediaList } from "../../components"
+import { ArticleTitle, MediaBackLink, MediaEntry, MediaList } from "../../components"
 import { write } from "./helpers"
 import { BuildCtx } from "../../util/ctx"
 import { StaticResources } from "../../util/resources"
@@ -71,7 +71,8 @@ function listPages(
 export const MediaPage: QuartzEmitterPlugin<Partial<MediaPageOptions>> = (userOpts) => {
   const base: Omit<FullPageLayout, "pageBody"> = {
     ...sharedPageComponents,
-    beforeBody: [ArticleTitle()],
+    // MediaBackLink renders nothing on the mediadb/ map page itself
+    beforeBody: [MediaBackLink(), ArticleTitle()],
     left: [],
     right: [],
   }

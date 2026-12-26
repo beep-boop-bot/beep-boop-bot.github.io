@@ -79,7 +79,7 @@ isbn: "0007208065"
 isbn13: "9780739489499"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-01-28"
 personalRating: 0
 tags: mediaDB/book
 ---

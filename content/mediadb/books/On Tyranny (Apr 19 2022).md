@@ -40,7 +40,7 @@ isbn: "1663631646"
 isbn13: "9780593666548"
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-04-28"
 personalRating: 0
 tags: mediaDB/book
 ---

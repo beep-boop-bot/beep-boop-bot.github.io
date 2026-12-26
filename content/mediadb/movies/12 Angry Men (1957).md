@@ -33,7 +33,7 @@ ageRating: Approved
 streamingServices: []
 premiere: 04/10/1957
 watched: false
-lastWatched: ""
+lastWatched: "2026-07-05"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

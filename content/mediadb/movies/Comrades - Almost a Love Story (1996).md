@@ -28,7 +28,7 @@ released: true
 streamingServices: []
 premiere: 11/02/1996
 watched: false
-lastWatched: ""
+lastWatched: "2023-09-21"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: Hong Kong

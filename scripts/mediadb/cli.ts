@@ -6,13 +6,24 @@
  *   (Obsidian) right-click imports/stage/movies → "Import folder as Media DB entries"
  *   npm run media:finish               remove stubs that Media DB has imported
  *   npm run media:backfill-country     add OMDb countries to existing movie notes (--write to apply)
+ *   npm run media:backfill-dates       add lastRead/lastWatched from the CSVs (--write to apply)
  */
 import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
 import { lookupCountry } from "../../quartz/util/countries"
-import { latestCsv, readLetterboxd, readStoryGraph } from "./csv"
 import {
+  BACKLOG_END,
+  EXCLUDED_LOG_DATES,
+  latestCsv,
+  readDate,
+  readLetterboxd,
+  readStoryGraph,
+  STORYGRAPH_SETUP_DATES,
+  watchDate,
+} from "./csv"
+import {
+  Match,
   Note,
   bookKey,
   insertFrontmatter,
@@ -671,6 +682,89 @@ async function backfillCountry(write: boolean) {
   if (missing.length) console.log(`No country from OMDb:\n- ${missing.join("\n- ")}`)
 }
 
+// ---------------------------------------------------------------- backfill-dates
+
+/**
+ * Fill empty lastRead (books, from StoryGraph `Last Date Read`) and lastWatched (movies, from
+ * the Letterboxd log date, skipping catch-up logs) so the map's date filter has data.
+ * Only linked or exact matches are written; existing values are never overwritten.
+ */
+function backfillDates(write: boolean) {
+  type Source = { label: string; date: string | undefined; match: Match }
+  const run = (kind: Kind, field: string, sources: Source[], skipped: string) => {
+    // latest date per note, in case several CSV rows match the same note
+    const dates = new Map<Note, string>()
+    let undated = 0
+    let unmatched = 0
+    const possible: string[] = []
+    for (const s of sources) {
+      if (s.match.kind === "none") unmatched++
+      else if (s.match.kind === "possible")
+        possible.push(`${s.label} ~ ${s.match.note.name} (${s.match.why})`)
+      else if (!s.date) undated++
+      else {
+        const prev = dates.get(s.match.note)
+        if (!prev || s.date > prev) dates.set(s.match.note, s.date)
+      }
+    }
+    let changed = 0
+    let alreadySet = 0
+    for (const [note, date] of dates) {
+      if (String(note.fm[field] ?? "").trim()) {
+        alreadySet++
+        continue
+      }
+      changed++
+      if (write) {
+        const raw = fs.readFileSync(note.path, "utf8")
+        fs.writeFileSync(note.path, insertFrontmatter(raw, [[field, date]]))
+      } else if (changed <= 5) console.log(`  ${note.name} → ${field}: ${date}`)
+    }
+    console.log(
+      `${kind}: ${write ? "updated" : "would update"} ${changed} · ${alreadySet} already set · ` +
+        `${undated} ${skipped} · ${unmatched} not on the site`,
+    )
+    if (possible.length)
+      console.log(
+        `  Possible matches, not written (link them to include):\n  - ${possible.join("\n  - ")}`,
+      )
+  }
+
+  const lbFile = latestCsv(path.join(IMPORTS, "letterboxd"))
+  if (lbFile) {
+    const notes = loadNotes(NOTE_DIRS.movies)
+    const films = readLetterboxd(lbFile)
+    run(
+      "movies",
+      "lastWatched",
+      films.map((f) => ({
+        label: `${f.name} (${f.year})`,
+        date: watchDate(f.logged),
+        match: matchFilm(f, notes),
+      })),
+      `catch-up logs (on or before ${BACKLOG_END}, or ${[...EXCLUDED_LOG_DATES].join(", ")})`,
+    )
+  }
+  const sgFile = latestCsv(path.join(IMPORTS, "storygraph"))
+  if (sgFile) {
+    const notes = loadNotes(NOTE_DIRS.books)
+    const books = readStoryGraph(sgFile, bookKey)
+    run(
+      "books",
+      "lastRead",
+      books.map((b) => ({
+        label: b.title,
+        date: readDate(b.lastRead),
+        match: matchBook(b, notes),
+      })),
+      `without a usable Last Date Read (blank or ${[...STORYGRAPH_SETUP_DATES].join(", ")})`,
+    )
+  }
+  if (!lbFile && !sgFile)
+    throw new Error("No CSVs found in imports/letterboxd/ or imports/storygraph/.")
+  if (!write) console.log("Dry run; add --write to apply.")
+}
+
 // ---------------------------------------------------------------- main
 
 const [command, ...args] = process.argv.slice(2)
@@ -679,6 +773,7 @@ const commands: Record<string, () => unknown> = {
   stage,
   finish,
   "backfill-country": () => backfillCountry(args.includes("--write")),
+  "backfill-dates": () => backfillDates(args.includes("--write")),
 }
 
 if (!commands[command]) {

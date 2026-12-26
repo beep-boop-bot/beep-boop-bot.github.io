@@ -95,7 +95,7 @@ isbn: "0449448290"
 isbn13: "9781784874872"
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-12-29"
 personalRating: 0
 tags: mediaDB/book
 ---

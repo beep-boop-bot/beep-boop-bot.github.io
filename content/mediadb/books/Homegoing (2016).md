@@ -53,7 +53,7 @@ isbn: "1509411283"
 isbn13: "9780241980446"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-07-31"
 personalRating: 0
 tags: mediaDB/book
 ---

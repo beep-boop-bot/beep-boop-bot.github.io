@@ -76,7 +76,7 @@ isbn: "1574534939"
 isbn13: "9781574534931"
 released: true
 read: false
-lastRead: ""
+lastRead: "2016"
 personalRating: 0
 tags: mediaDB/book
 ---

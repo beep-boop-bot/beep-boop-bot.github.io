@@ -34,7 +34,7 @@ ageRating: Passed
 streamingServices: []
 premiere: 03/13/1927
 watched: false
-lastWatched: ""
+lastWatched: "2026-09-06"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

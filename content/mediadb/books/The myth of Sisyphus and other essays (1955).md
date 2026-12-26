@@ -30,7 +30,7 @@ isbn: "0394700759"
 isbn13: "9781664477414"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-05-27"
 personalRating: 0
 tags: mediaDB/book
 ---

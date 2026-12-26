@@ -7,7 +7,13 @@ import { styleText } from "util"
 import { createRequire } from "module"
 import { FullSlug, resolveRelative } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
-import { categoryLabel, countriesOf, isMediaEntry, mediaCategory } from "../util/mediadb"
+import {
+  categoryLabel,
+  countriesOf,
+  entryDateRange,
+  isMediaEntry,
+  mediaCategory,
+} from "../util/mediadb"
 import { COUNTRIES_BY_ISO, isCountedCountry } from "../util/countries"
 
 const WIDTH = 960
@@ -89,9 +95,17 @@ function mapGeometry(): MapGeometry {
   return cached
 }
 
-export type MapEntry = { t: string; h: string; c: string }
+/**
+ * t: title, h: href, c: category; d0/d1: inclusive ISO date span for the date filter;
+ * x: exempt from the date filter (series/manga)
+ */
+export type MapEntry = { t: string; h: string; c: string; d0?: string; d1?: string; x?: 1 }
 export type MapData = {
   categories: { key: string; label: string }[]
+  /** earliest and latest dated entry, for the date inputs' bounds */
+  dates?: [string, string]
+  /** labels of categories that are never date-filtered */
+  exempt: string[]
   countries: Record<string, { name: string; a2: string; entries: MapEntry[] }>
 }
 
@@ -105,6 +119,8 @@ function mapData(slug: FullSlug, allFiles: QuartzPluginData[]): MapData {
     .sort((a, b) => a.label.localeCompare(b.label))
 
   const countries: MapData["countries"] = {}
+  let minDate: string | undefined
+  let maxDate: string | undefined
   for (const f of entries) {
     const { known, unknown } = countriesOf((f.frontmatter ?? {}) as Record<string, unknown>)
     const raw = f.frontmatter?.country
@@ -132,19 +148,36 @@ function mapData(slug: FullSlug, allFiles: QuartzPluginData[]): MapData {
         ),
       )
     }
+    const category = mediaCategory(f.slug!)!
+    const span = entryDateRange(category, (f.frontmatter ?? {}) as Record<string, unknown>)
+    const entry: MapEntry = {
+      t: f.frontmatter?.title ?? "",
+      h: resolveRelative(slug, f.slug!),
+      c: category,
+    }
+    if (span === "exempt") entry.x = 1
+    else if (span) {
+      ;[entry.d0, entry.d1] = span
+      if (!minDate || span[0] < minDate) minDate = span[0]
+      if (!maxDate || span[1] > maxDate) maxDate = span[1]
+    }
     for (const c of known) {
       countries[c.iso] ??= { name: c.name, a2: c.a2, entries: [] }
-      countries[c.iso].entries.push({
-        t: f.frontmatter?.title ?? "",
-        h: resolveRelative(slug, f.slug!),
-        c: mediaCategory(f.slug!)!,
-      })
+      countries[c.iso].entries.push(entry)
     }
   }
   for (const c of Object.values(countries)) {
     c.entries.sort((a, b) => a.c.localeCompare(b.c) || a.t.localeCompare(b.t))
   }
-  return { categories, countries }
+  const exempt = categories
+    .filter((c) => entryDateRange(c.key, {}) === "exempt")
+    .map((c) => c.label)
+  return {
+    categories,
+    countries,
+    dates: minDate && maxDate ? [minDate, maxDate] : undefined,
+    exempt,
+  }
 }
 
 /** Shading step for the default (unfiltered) view */
@@ -202,6 +235,27 @@ export function MediaMap({ slug, allFiles }: { slug: FullSlug; allFiles: QuartzP
             </div>
           </div>
         ))}
+        <div class="media-map-filter media-map-dates">
+          <span class="media-map-filter-label">Dates</span>
+          <input
+            type="text"
+            class="media-map-range"
+            aria-label="Date range"
+            placeholder="Any time"
+            readonly
+            data-min={data.dates?.[0]}
+            data-max={data.dates?.[1]}
+          />
+          <button
+            type="button"
+            class="media-map-range-clear"
+            data-preset="dates"
+            aria-label="Clear date range"
+            hidden
+          >
+            ×
+          </button>
+        </div>
         <div class="media-map-actions">
           <button type="button" data-preset="none">
             No entries

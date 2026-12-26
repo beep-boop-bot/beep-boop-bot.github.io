@@ -49,7 +49,7 @@ isbn: "0061353248"
 isbn13: "9780061353246"
 released: true
 read: false
-lastRead: ""
+lastRead: "2014"
 personalRating: 0
 tags: mediaDB/book
 ---

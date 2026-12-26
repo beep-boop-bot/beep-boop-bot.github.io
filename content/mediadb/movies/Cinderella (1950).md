@@ -33,7 +33,7 @@ released: true
 streamingServices: []
 premiere: 03/04/1950
 watched: false
-lastWatched: ""
+lastWatched: "2023-09-22"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

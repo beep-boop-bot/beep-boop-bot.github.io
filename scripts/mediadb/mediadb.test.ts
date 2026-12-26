@@ -13,6 +13,8 @@ import {
 } from "./notes"
 import { parseReview, renderReview } from "./review"
 import { mapCountries, sameIsbn } from "./resolve"
+import { isoDate, readDate, watchDate } from "./csv"
+import { dateRange, entryDateRange } from "../../quartz/util/mediadb"
 
 const note = (name: string, fm: Record<string, unknown>): Note => ({
   path: `content/mediadb/x/${name}.md`,
@@ -215,4 +217,50 @@ test("review round-trips through render and parse", () => {
 test("sameIsbn matches ISBN-10 and ISBN-13 forms", () => {
   assert.ok(sameIsbn("059035342X", "9780590353427"))
   assert.ok(!sameIsbn("059035342X", "9780000000002"))
+})
+
+describe("backfill dates", () => {
+  test("isoDate normalizes StoryGraph and ISO dates", () => {
+    assert.strictEqual(isoDate("2026/01/08"), "2026-01-08")
+    assert.strictEqual(isoDate("2026-1-8"), "2026-01-08")
+    assert.strictEqual(isoDate(""), undefined)
+    assert.strictEqual(isoDate("01/08/2026"), undefined)
+  })
+  test("readDate turns StoryGraph's Jan 1 placeholders into a bare year", () => {
+    assert.strictEqual(readDate("2014/01/01"), "2014")
+    assert.strictEqual(readDate("2026/01/08"), "2026-01-08")
+    assert.strictEqual(readDate(""), undefined)
+    assert.strictEqual(readDate("2023/04/30"), undefined)
+  })
+  test("watchDate skips the Letterboxd backlog and catch-up batches", () => {
+    assert.strictEqual(watchDate("2023-05-01"), undefined)
+    assert.strictEqual(watchDate("2023-05-02"), undefined)
+    assert.strictEqual(watchDate("2026-10-11"), undefined)
+    assert.strictEqual(watchDate("2023-05-14"), "2023-05-14")
+    assert.strictEqual(watchDate(""), undefined)
+  })
+})
+
+describe("entry date ranges", () => {
+  test("dateRange handles dates, slashes, US dates and bare years", () => {
+    assert.deepStrictEqual(dateRange("2026-07-24"), ["2026-07-24", "2026-07-24"])
+    assert.deepStrictEqual(dateRange("2026/7/4"), ["2026-07-04", "2026-07-04"])
+    assert.deepStrictEqual(dateRange("04/10/1957"), ["1957-04-10", "1957-04-10"])
+    assert.deepStrictEqual(dateRange(2024), ["2024-01-01", "2024-12-31"])
+    assert.strictEqual(dateRange(""), undefined)
+    assert.strictEqual(dateRange("unknown"), undefined)
+  })
+  test("entryDateRange picks each category's field; series and manga are exempt", () => {
+    assert.deepStrictEqual(entryDateRange("food", { first_eaten: "2026-04-04" }), [
+      "2026-04-04",
+      "2026-04-04",
+    ])
+    assert.deepStrictEqual(entryDateRange("music", { first_listened: 2025 }), [
+      "2025-01-01",
+      "2025-12-31",
+    ])
+    assert.strictEqual(entryDateRange("movies", { lastWatched: "" }), undefined)
+    assert.strictEqual(entryDateRange("series", {}), "exempt")
+    assert.strictEqual(entryDateRange("manga", { lastWatched: "2020-01-01" }), "exempt")
+  })
 })

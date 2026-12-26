@@ -30,7 +30,7 @@ released: true
 streamingServices: []
 premiere: 07/13/2001
 watched: false
-lastWatched: ""
+lastWatched: "2023-08-16"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

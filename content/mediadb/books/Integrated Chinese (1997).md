@@ -20,7 +20,7 @@ isbn: "0887277330"
 isbn13: "9780887272622"
 released: true
 read: false
-lastRead: ""
+lastRead: "2014"
 personalRating: 0
 tags: mediaDB/book
 ---

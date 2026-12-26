@@ -28,7 +28,7 @@ released: true
 streamingServices: []
 premiere: 11/28/2025
 watched: false
-lastWatched: ""
+lastWatched: "2025-11-29"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: Taiwan

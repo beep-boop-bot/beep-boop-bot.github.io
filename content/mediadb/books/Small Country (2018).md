@@ -39,7 +39,7 @@ isbn: "3492058388"
 isbn13: "9781473547957"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-10-06"
 personalRating: 0
 tags: mediaDB/book
 country: Burundi

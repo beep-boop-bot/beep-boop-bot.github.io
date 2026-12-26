@@ -28,7 +28,7 @@ isbn: "0394507126"
 isbn13: "9782264020703"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-11-13"
 personalRating: 0
 tags: mediaDB/book
 country: United States

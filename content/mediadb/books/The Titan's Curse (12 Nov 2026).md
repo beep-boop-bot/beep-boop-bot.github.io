@@ -48,7 +48,7 @@ isbn: "8498382920"
 isbn13: "9780241841303"
 released: true
 read: false
-lastRead: ""
+lastRead: "2012"
 personalRating: 0
 tags: mediaDB/book
 ---

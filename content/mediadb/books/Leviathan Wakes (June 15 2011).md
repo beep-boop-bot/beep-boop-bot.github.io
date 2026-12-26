@@ -25,7 +25,7 @@ isbn: "1549153021"
 isbn13: "9780316134675"
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-03-21"
 personalRating: 0
 tags: mediaDB/book
 ---

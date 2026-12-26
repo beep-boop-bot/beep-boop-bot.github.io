@@ -33,7 +33,7 @@ released: true
 streamingServices: []
 premiere: 08/25/1939
 watched: false
-lastWatched: ""
+lastWatched: "2026-05-14"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

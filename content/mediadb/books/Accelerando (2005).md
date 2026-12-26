@@ -30,7 +30,7 @@ isbn: "0441012841"
 isbn13: "9780441014156"
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-08-19"
 personalRating: 0
 tags: mediaDB/book
 ---

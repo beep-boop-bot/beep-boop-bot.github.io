@@ -36,7 +36,7 @@ ageRating: R
 streamingServices: []
 premiere: 01/27/1984
 watched: false
-lastWatched: ""
+lastWatched: "2026-12-12"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

@@ -35,7 +35,7 @@ isbn: "1526604981"
 isbn13: "9781526604989"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-10-22"
 personalRating: 0
 tags: mediaDB/book
 country: Poland

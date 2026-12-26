@@ -1,4 +1,5 @@
 @use "../../styles/variables.scss" as *;
+@import "flatpickr/dist/flatpickr";
 
 .media-map {
   margin: 1.5rem 0 2.5rem;
@@ -31,6 +32,127 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+
+// the range field is a plain text input styled exactly like the filter buttons
+.media-map .media-map-range {
+  box-sizing: border-box;
+  margin: 0;
+  width: 13.5rem;
+  font-family: var(--bodyFont);
+  font-size: 0.85rem;
+  line-height: normal;
+  color: var(--darkgray);
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 5px;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+
+  &::placeholder {
+    color: var(--gray);
+  }
+
+  &:hover,
+  &:focus,
+  &.active {
+    border-color: var(--gray);
+    outline: none;
+  }
+}
+
+.media-map .media-map-range-clear {
+  margin-left: -0.25rem;
+}
+
+// flatpickr's calendar, themed with the site's colors (works in dark mode too)
+.flatpickr-calendar {
+  font-family: var(--bodyFont);
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+
+  &.arrowTop::before,
+  &.arrowTop::after {
+    border-bottom-color: var(--lightgray);
+  }
+  &.arrowBottom::before,
+  &.arrowBottom::after {
+    border-top-color: var(--lightgray);
+  }
+
+  .flatpickr-months .flatpickr-month,
+  .flatpickr-current-month input.cur-year,
+  .flatpickr-current-month .flatpickr-monthDropdown-months,
+  span.flatpickr-weekday {
+    color: var(--dark);
+    fill: var(--dark);
+    background: transparent;
+  }
+
+  .flatpickr-current-month .flatpickr-monthDropdown-months option {
+    background: var(--light);
+  }
+
+  .flatpickr-months .flatpickr-prev-month,
+  .flatpickr-months .flatpickr-next-month {
+    color: var(--darkgray);
+    fill: var(--darkgray);
+
+    &:hover svg {
+      fill: var(--secondary);
+    }
+  }
+
+  .flatpickr-day {
+    color: var(--darkgray);
+
+    &:hover,
+    &:focus {
+      background: var(--highlight);
+      border-color: var(--highlight);
+    }
+
+    &.today {
+      border-color: var(--gray);
+    }
+
+    &.inRange {
+      background: var(--highlight);
+      border-color: var(--highlight);
+      box-shadow:
+        -5px 0 0 var(--highlight),
+        5px 0 0 var(--highlight);
+    }
+
+    &.selected,
+    &.startRange,
+    &.endRange {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--light);
+    }
+
+    &.selected.startRange + .endRange:not(:nth-child(7n + 1)),
+    &.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
+    &.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
+      box-shadow: -10px 0 0 var(--secondary);
+    }
+
+    &.prevMonthDay,
+    &.nextMonthDay,
+    &.flatpickr-disabled,
+    &.flatpickr-disabled:hover {
+      color: var(--gray);
+      opacity: 0.6;
+      background: transparent;
+      border-color: transparent;
+    }
+  }
+}
+
+.media-map-status-note {
+  color: var(--gray);
 }
 
 .media-map-filter-label {

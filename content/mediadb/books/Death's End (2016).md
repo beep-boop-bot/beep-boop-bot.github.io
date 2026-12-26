@@ -52,7 +52,7 @@ isbn: "7229030935"
 isbn13: "9781466853454"
 released: true
 read: false
-lastRead: ""
+lastRead: "2023-09-23"
 personalRating: 0
 tags: mediaDB/book
 ---

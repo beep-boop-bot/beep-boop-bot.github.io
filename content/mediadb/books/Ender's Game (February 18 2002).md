@@ -91,7 +91,7 @@ isbn: "1593974752"
 isbn13: "9780765342294"
 released: true
 read: false
-lastRead: ""
+lastRead: "2016"
 personalRating: 0
 tags: mediaDB/book
 ---

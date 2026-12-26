@@ -62,7 +62,7 @@ isbn: "1452653445"
 isbn13: "9781452653440"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-12-01"
 personalRating: 0
 tags: mediaDB/book
 ---

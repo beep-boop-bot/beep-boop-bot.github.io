@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 03/03/1979
 watched: false
-lastWatched: ""
+lastWatched: "2024-01-08"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: France

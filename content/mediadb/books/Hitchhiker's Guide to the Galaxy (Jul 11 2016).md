@@ -79,7 +79,7 @@ isbn: "2070437434"
 isbn13: "9781535185554"
 released: true
 read: false
-lastRead: ""
+lastRead: "2017"
 personalRating: 0
 tags: mediaDB/book
 ---

@@ -28,7 +28,7 @@ isbn: "0593133234"
 isbn13: "9781529112115"
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-04-18"
 personalRating: 0
 tags: mediaDB/book
 ---

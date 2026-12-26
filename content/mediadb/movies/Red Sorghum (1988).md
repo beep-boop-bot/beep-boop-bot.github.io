@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 02/01/1989
 watched: false
-lastWatched: ""
+lastWatched: "2026-02-08"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: China

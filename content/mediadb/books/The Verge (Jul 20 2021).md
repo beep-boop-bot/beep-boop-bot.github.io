@@ -27,7 +27,7 @@ isbn: "1538701189"
 isbn13: "9781538701188"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-01-15"
 personalRating: 0
 tags: mediaDB/book
 ---

@@ -37,7 +37,7 @@ ageRating: R
 streamingServices: []
 premiere: 04/05/1996
 watched: false
-lastWatched: ""
+lastWatched: "2026-05-25"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

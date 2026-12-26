@@ -18,7 +18,7 @@ isbn: "1473617383"
 isbn13: "9781473617384"
 released: true
 read: false
-lastRead: ""
+lastRead: "2024-03-01"
 personalRating: 0
 tags: mediaDB/book
 country: Sweden

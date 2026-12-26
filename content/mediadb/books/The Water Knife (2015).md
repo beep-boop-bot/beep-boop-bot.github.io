@@ -18,7 +18,7 @@ isbn: unknown
 isbn13: unknown
 released: true
 read: false
-lastRead: ""
+lastRead: "2024-07-05"
 personalRating: 0
 tags: mediaDB/book
 country: United States

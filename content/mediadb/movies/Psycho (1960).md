@@ -35,7 +35,7 @@ ageRating: R
 streamingServices: []
 premiere: 09/08/1960
 watched: false
-lastWatched: ""
+lastWatched: "2026-10-04"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

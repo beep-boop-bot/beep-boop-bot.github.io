@@ -29,7 +29,7 @@ released: true
 streamingServices: []
 premiere: 10/14/1994
 watched: false
-lastWatched: ""
+lastWatched: "2025-12-26"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

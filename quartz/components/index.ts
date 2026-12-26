@@ -26,6 +26,7 @@ import ConditionalRender from "./ConditionalRender"
 import Menu from "./Menu"
 import MediaEntry from "./pages/MediaEntry"
 import MediaList from "./pages/MediaList"
+import MediaBackLink from "./MediaBackLink"
 
 export {
   ArticleTitle,
@@ -56,4 +57,5 @@ export {
   Menu,
   MediaEntry,
   MediaList,
+  MediaBackLink,
 }

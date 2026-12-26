@@ -26,7 +26,7 @@ isbn: "0329407740"
 isbn13: "9780329407742"
 released: true
 read: false
-lastRead: ""
+lastRead: "2013"
 personalRating: 0
 tags: mediaDB/book
 ---

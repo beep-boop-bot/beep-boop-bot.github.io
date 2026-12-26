@@ -28,7 +28,7 @@ released: true
 streamingServices: []
 premiere: 04/30/2004
 watched: false
-lastWatched: ""
+lastWatched: "2023-08-19"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

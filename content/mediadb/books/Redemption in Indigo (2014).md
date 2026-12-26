@@ -28,7 +28,7 @@ isbn: "1444822217"
 isbn13: "9781444822212"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-04-17"
 personalRating: 0
 tags: mediaDB/book
 ---

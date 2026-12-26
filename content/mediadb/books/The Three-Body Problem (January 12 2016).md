@@ -18,7 +18,7 @@ isbn: "0765382032"
 isbn13: "9780765382030"
 released: true
 read: false
-lastRead: ""
+lastRead: "2023-08-07"
 personalRating: 0
 tags: mediaDB/book
 ---

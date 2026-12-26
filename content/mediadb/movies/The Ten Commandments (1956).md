@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 10/05/1956
 watched: false
-lastWatched: ""
+lastWatched: "2023-09-22"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

@@ -30,7 +30,7 @@ released: true
 streamingServices: []
 premiere: 02/25/1978
 watched: false
-lastWatched: ""
+lastWatched: "2026-02-27"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: Russia

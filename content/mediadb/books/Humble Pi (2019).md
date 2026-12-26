@@ -38,7 +38,7 @@ isbn: "8491991913"
 isbn13: "9780141989136"
 released: true
 read: false
-lastRead: ""
+lastRead: "2024-11-19"
 personalRating: 0
 tags: mediaDB/book
 ---

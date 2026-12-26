@@ -1,6 +1,10 @@
-type Entry = { t: string; h: string; c: string }
+import flatpickr from "flatpickr"
+
+type Entry = { t: string; h: string; c: string; d0?: string; d1?: string; x?: 1 }
 type Data = {
   categories: { key: string; label: string }[]
+  dates?: [string, string]
+  exempt: string[]
   countries: Record<string, { name: string; a2: string; entries: Entry[] }>
 }
 type FilterState = "any" | "has" | "lacks"
@@ -46,12 +50,35 @@ document.addEventListener("nav", () => {
     shapesByIso.set(iso, [...(shapesByIso.get(iso) ?? []), shape])
   }
 
+  // ---- date range: entries whose [d0, d1] span overlaps [from, to]; exempt ones always show ----
+  const rangeInput = root.querySelector<HTMLInputElement>(".media-map-range")!
+  const rangeClear = root.querySelector<HTMLButtonElement>(".media-map-range-clear")!
+  let from = ""
+  let to = ""
+  const ranged = () => from !== "" || to !== ""
+  const inRange = (e: Entry) => {
+    if (!ranged() || e.x) return true
+    if (!e.d0 || !e.d1) return false
+    return (!to || e.d0 <= to) && (!from || e.d1 >= from)
+  }
+  const entriesOf = (iso: string) => (data.countries[iso]?.entries ?? []).filter(inRange)
+
   const countsFor = (iso: string): Record<string, number> => {
     const counts: Record<string, number> = {}
-    for (const e of data.countries[iso]?.entries ?? []) counts[e.c] = (counts[e.c] ?? 0) + 1
+    for (const e of entriesOf(iso)) counts[e.c] = (counts[e.c] ?? 0) + 1
     return counts
   }
-  const counts = new Map([...shapesByIso.keys()].map((iso) => [iso, countsFor(iso)]))
+  let counts = new Map<string, Record<string, number>>()
+  const recount = () => {
+    counts = new Map([...shapesByIso.keys()].map((iso) => [iso, countsFor(iso)]))
+  }
+
+  // entries without a date (counted once even if they list several countries)
+  const undated = new Set(
+    Object.values(data.countries).flatMap((c) =>
+      c.entries.filter((e) => !e.x && !e.d0).map((e) => e.h),
+    ),
+  ).size
   // countries (not territories) that make up the "of Y" total
   const counted = new Set(
     [...root.querySelectorAll<SVGElement>("[data-counted]")].map((s) => s.dataset.iso!),
@@ -72,11 +99,18 @@ document.addEventListener("nav", () => {
     }
     const country = params.get("country") ?? undefined
     pinned = country && shapesByIso.has(country) ? country : undefined
+    const isDate = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "")
+    from = isDate(params.get("from"))
+    to = isDate(params.get("to"))
+    syncPicker()
+    recount()
   }
   const writeHash = () => {
     const params = new URLSearchParams()
     const f = [...filters].filter(([, s]) => s !== "any").map(([c, s]) => `${c}:${s}`)
     if (f.length) params.set("f", f.join(","))
+    if (from) params.set("from", from)
+    if (to) params.set("to", to)
     if (pinned) params.set("country", pinned)
     const hash = params.toString().replace(/%3A/g, ":").replace(/%2C/g, ",")
     const url = window.location.pathname + window.location.search + (hash ? "#" + hash : "")
@@ -97,7 +131,7 @@ document.addEventListener("nav", () => {
     const active = [...filters.values()].some((s) => s !== "any")
     let matched = 0
     for (const [iso, shapes] of shapesByIso) {
-      const total = data.countries[iso]?.entries.length ?? 0
+      const total = entriesOf(iso).length
       const isMatch = active && matches(iso)
       if (counted.has(iso) && (active ? isMatch : total > 0)) matched++
       for (const shape of shapes) {
@@ -112,9 +146,17 @@ document.addEventListener("nav", () => {
       button.setAttribute("aria-pressed", String(pressed))
     }
     const verb = active ? (matched === 1 ? "matches" : "match") : "have entries"
+    const notes: string[] = []
+    if (ranged()) {
+      if (undated) notes.push(`${undated} undated ${undated === 1 ? "entry" : "entries"} hidden`)
+      if (data.exempt.length) notes.push(`${data.exempt.join(" and ")} aren't date-filtered`)
+    }
     status.replaceChildren(
       el("strong", { text: String(matched) }),
       ` of ${counted.size} countries ${verb}`,
+      ...(notes.length
+        ? [el("span", { class: "media-map-status-note", text: ` · ${notes.join(" · ")}` })]
+        : []),
     )
   }
 
@@ -131,7 +173,8 @@ document.addEventListener("nav", () => {
     const parts = data.categories
       .filter((cat) => c[cat.key])
       .map((cat) => `${c[cat.key]} ${cat.label}`)
-    return parts.length ? parts.join(" · ") : "No entries yet"
+    if (parts.length) return parts.join(" · ")
+    return ranged() && data.countries[iso] ? "No entries in this date range" : "No entries yet"
   }
 
   const showTooltip = (iso: string, x: number, y: number) => {
@@ -140,7 +183,7 @@ document.addEventListener("nav", () => {
       el("strong", { text: `${flag(country?.a2 ?? "")} ${nameOf(iso)}`.trim() }),
       el("span", { class: "media-map-tooltip-summary", text: summary(iso) }),
     ]
-    const entries = country?.entries ?? []
+    const entries = entriesOf(iso)
     if (entries.length) {
       const list = el(
         "ul",
@@ -186,9 +229,17 @@ document.addEventListener("nav", () => {
         close,
       ]),
     ]
-    const entries = country?.entries ?? []
+    const entries = entriesOf(iso)
     if (!entries.length)
-      children.push(el("p", { class: "media-map-hint", text: "No entries yet." }))
+      children.push(
+        el("p", {
+          class: "media-map-hint",
+          text:
+            ranged() && country?.entries.length
+              ? "No entries in this date range."
+              : "No entries yet.",
+        }),
+      )
     for (const cat of data.categories) {
       const inCat = entries.filter((e) => e.c === cat.key)
       if (!inCat.length) continue
@@ -259,7 +310,48 @@ document.addEventListener("nav", () => {
       for (const key of filters.keys()) filters.set(key, "lacks")
     } else if (button.dataset.preset === "clear") {
       for (const key of filters.keys()) filters.set(key, "any")
+      from = to = ""
+      syncPicker()
+      recount()
+      renderPanel()
+    } else if (button.dataset.preset === "dates") {
+      from = to = ""
+      syncPicker()
+      recount()
+      renderPanel()
     } else return
+    paint()
+    writeHash()
+  }
+
+  // ---- date range picker (flatpickr, range mode) ----
+  const iso = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+  const picker = flatpickr(rangeInput, {
+    mode: "range",
+    dateFormat: "Y-m-d",
+    locale: { rangeSeparator: " – " },
+    minDate: rangeInput.dataset.min,
+    maxDate: rangeInput.dataset.max,
+    // apply once the range is chosen (a single click picks one day)
+    onClose: (dates) => {
+      const next = dates.map(iso)
+      const [f, t] = [next[0] ?? "", next[1] ?? next[0] ?? ""]
+      if (f === from && t === to) return
+      from = f
+      to = t
+      onDateChange()
+    },
+  })
+  const syncPicker = () => {
+    if (from || to) picker.setDate([from || to, to || from], false)
+    else picker.clear(false)
+    rangeClear.hidden = !(from || to)
+  }
+  const onDateChange = () => {
+    rangeClear.hidden = !ranged()
+    recount()
+    renderPanel()
     paint()
     writeHash()
   }
@@ -287,6 +379,7 @@ document.addEventListener("nav", () => {
     svg.removeEventListener("focusin", onFocusIn)
     svg.removeEventListener("focusout", onPointerLeave)
     filterBar.removeEventListener("click", onFilterClick)
+    picker.destroy()
     document.removeEventListener("keydown", onDocKeyDown)
     window.removeEventListener("hashchange", onHashChange)
   })

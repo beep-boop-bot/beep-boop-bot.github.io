@@ -35,7 +35,7 @@ ageRating: PG-13
 streamingServices: []
 premiere: 06/30/2006
 watched: false
-lastWatched: ""
+lastWatched: "2026-05-25"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

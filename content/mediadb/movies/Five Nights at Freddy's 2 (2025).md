@@ -29,7 +29,7 @@ released: true
 streamingServices: []
 premiere: 12/05/2025
 watched: false
-lastWatched: ""
+lastWatched: "2026-04-12"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

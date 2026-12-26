@@ -38,7 +38,7 @@ ageRating: PG
 streamingServices: []
 premiere: 07/25/2026
 watched: false
-lastWatched: ""
+lastWatched: "2026-08-09"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

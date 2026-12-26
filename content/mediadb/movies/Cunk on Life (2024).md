@@ -29,7 +29,7 @@ released: true
 streamingServices: []
 premiere: 01/02/2025
 watched: false
-lastWatched: ""
+lastWatched: "2025-12-02"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United Kingdom

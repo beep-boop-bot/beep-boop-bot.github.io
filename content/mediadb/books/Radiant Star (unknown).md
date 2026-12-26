@@ -18,7 +18,7 @@ isbn: "0356517977"
 isbn13: "9780356517971"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-11-17"
 personalRating: 0
 tags: mediaDB/book
 country: United States

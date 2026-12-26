@@ -23,7 +23,7 @@ isbn: "1846558476"
 isbn13: "9781846558474"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-05-30"
 personalRating: 0
 tags: mediaDB/book
 ---

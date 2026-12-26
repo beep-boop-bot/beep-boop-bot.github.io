@@ -26,7 +26,7 @@ isbn: 097730096X
 isbn13: "9780977300969"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-10-28"
 personalRating: 0
 tags: mediaDB/book
 country: Saudi Arabia

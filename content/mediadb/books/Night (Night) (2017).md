@@ -32,7 +32,7 @@ isbn: "0553540831"
 isbn13: "9781548547080"
 released: true
 read: false
-lastRead: ""
+lastRead: "2010"
 personalRating: 0
 tags: mediaDB/book
 ---

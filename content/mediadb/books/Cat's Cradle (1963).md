@@ -49,7 +49,7 @@ isbn: "0385281269"
 isbn13: "9780606025782"
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-04-26"
 personalRating: 0
 tags: mediaDB/book
 ---

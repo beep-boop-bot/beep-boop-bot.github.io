@@ -35,7 +35,7 @@ isbn: "1878972197"
 isbn13: "9781878972194"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-10-03"
 personalRating: 0
 tags: mediaDB/book
 ---

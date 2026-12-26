@@ -32,7 +32,7 @@ isbn: "4789014401"
 isbn13: "9784789014403"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-10-26"
 personalRating: 0
 tags: mediaDB/book
 ---

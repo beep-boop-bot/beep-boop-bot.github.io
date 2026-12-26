@@ -29,7 +29,7 @@ isbn: "0811219674"
 isbn13: "9780811219679"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-08-25"
 personalRating: 0
 tags: mediaDB/book
 country: Hungary

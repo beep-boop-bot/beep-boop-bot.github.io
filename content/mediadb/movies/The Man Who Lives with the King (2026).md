@@ -33,7 +33,7 @@ ageRating: N/A
 streamingServices: []
 premiere: 02/04/2026
 watched: false
-lastWatched: ""
+lastWatched: "2026-03-19"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

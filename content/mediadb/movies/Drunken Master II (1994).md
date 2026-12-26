@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 10/20/2000
 watched: false
-lastWatched: ""
+lastWatched: "2023-11-03"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: Hong Kong

@@ -23,7 +23,7 @@ isbn: "0141026286"
 isbn13: "9780141026282"
 released: true
 read: false
-lastRead: ""
+lastRead: "2018"
 personalRating: 0
 tags: mediaDB/book
 ---

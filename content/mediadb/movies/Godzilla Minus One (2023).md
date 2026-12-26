@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 12/01/2023
 watched: false
-lastWatched: ""
+lastWatched: "2023-12-11"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: Japan

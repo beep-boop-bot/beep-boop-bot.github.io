@@ -17,7 +17,7 @@ isbn: unknown
 isbn13: unknown
 released: true
 read: false
-lastRead: ""
+lastRead: "2017"
 personalRating: 0
 tags: mediaDB/book
 country: United States

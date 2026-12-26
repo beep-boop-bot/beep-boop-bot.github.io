@@ -26,7 +26,7 @@ isbn: "0439211166"
 isbn13: "9780439211161"
 released: true
 read: false
-lastRead: ""
+lastRead: "2022-12-29"
 personalRating: 0
 tags: mediaDB/book
 ---

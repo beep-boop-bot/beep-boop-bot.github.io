@@ -27,7 +27,7 @@ released: true
 streamingServices: []
 premiere: unknown
 watched: false
-lastWatched: ""
+lastWatched: "2024-08-08"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

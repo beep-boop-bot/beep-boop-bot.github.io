@@ -27,7 +27,7 @@ released: true
 streamingServices: []
 premiere: 10/12/2012
 watched: false
-lastWatched: ""
+lastWatched: "2025-12-25"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

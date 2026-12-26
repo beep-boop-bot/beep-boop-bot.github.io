@@ -122,6 +122,7 @@ export const FIELD_SPECS: Record<string, FieldSpec[]> = {
     field("artists", "Artists"),
     field("genres", "Genres"),
     field("language", "Language"),
+    field("first_listened", "First listened"),
     rating("personalRating", "My rating"),
   ],
   food: [
@@ -187,6 +188,54 @@ export function fieldsFor(fm: Frontmatter): [string, string][] {
     const v = spec.get(fm)
     return v ? [[spec.label, v] as [string, string]] : []
   })
+}
+
+/**
+ * Frontmatter key holding the date each category is filtered on in the map, or "exempt"
+ * for categories that are never date-filtered (MAL exports have too few finish dates).
+ */
+export const DATE_FIELDS: Record<string, string | "exempt"> = {
+  food: "first_eaten",
+  books: "lastRead",
+  movies: "lastWatched",
+  music: "first_listened",
+  series: "exempt",
+  manga: "exempt",
+}
+
+const pad = (n: number | string) => String(n).padStart(2, "0")
+
+/**
+ * Normalize a date-ish value to an inclusive [start, end] range of ISO dates.
+ * Accepts YYYY-MM-DD, YYYY/MM/DD, MM/DD/YYYY (with or without a time part), and a bare
+ * year, which spans the whole year.
+ */
+export function dateRange(value: unknown): [string, string] | undefined {
+  if (isEmpty(value)) return undefined
+  const s = String(value).trim()
+  let m = /^(\d{4})$/.exec(s)
+  if (m) return [`${m[1]}-01-01`, `${m[1]}-12-31`]
+  m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:$|[T\s])/.exec(s)
+  if (m) {
+    const d = `${m[1]}-${pad(m[2])}-${pad(m[3])}`
+    return [d, d]
+  }
+  m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s)
+  if (m) {
+    const d = `${m[3]}-${pad(m[1])}-${pad(m[2])}`
+    return [d, d]
+  }
+  return undefined
+}
+
+/** Date span used by the map's date filter: a range, "exempt", or undefined (undated) */
+export function entryDateRange(
+  category: string,
+  fm: Frontmatter,
+): [string, string] | "exempt" | undefined {
+  const key = DATE_FIELDS[category]
+  if (key === "exempt") return "exempt"
+  return key ? dateRange(fm[key]) : undefined
 }
 
 /** Raw `country` frontmatter values (string, comma list, or YAML list) */

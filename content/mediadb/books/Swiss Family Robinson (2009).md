@@ -25,7 +25,7 @@ isbn: "1983766887"
 isbn13: "9781402776311"
 released: true
 read: false
-lastRead: ""
+lastRead: "2015"
 personalRating: 0
 tags: mediaDB/book
 ---

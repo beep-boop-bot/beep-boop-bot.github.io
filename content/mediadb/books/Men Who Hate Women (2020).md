@@ -25,7 +25,7 @@ isbn: "1398504653"
 isbn13: "9781728236247"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-08-26"
 personalRating: 0
 tags: mediaDB/book
 ---

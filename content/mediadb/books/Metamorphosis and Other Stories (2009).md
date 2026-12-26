@@ -24,7 +24,7 @@ isbn: 014118812X
 isbn13: "9780594105701"
 released: true
 read: false
-lastRead: ""
+lastRead: "2016"
 personalRating: 0
 tags: mediaDB/book
 ---

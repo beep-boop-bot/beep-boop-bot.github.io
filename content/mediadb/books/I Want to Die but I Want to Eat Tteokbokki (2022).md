@@ -18,7 +18,7 @@ isbn: unknown
 isbn13: unknown
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-12-11"
 personalRating: 0
 tags: mediaDB/book
 country: South Korea

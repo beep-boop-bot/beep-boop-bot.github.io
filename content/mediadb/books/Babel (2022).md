@@ -52,7 +52,7 @@ isbn: "8419266280"
 isbn13: "9782378763589"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-09-27"
 personalRating: 0
 tags: mediaDB/book
 ---

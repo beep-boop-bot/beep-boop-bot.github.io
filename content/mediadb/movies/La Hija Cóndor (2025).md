@@ -32,7 +32,7 @@ ageRating: N/A
 streamingServices: []
 premiere: ""
 watched: false
-lastWatched: ""
+lastWatched: "2026-09-17"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

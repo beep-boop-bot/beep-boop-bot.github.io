@@ -21,7 +21,7 @@ isbn: "0316507008"
 isbn13: "9780316507004"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-11-14"
 personalRating: 0
 tags: mediaDB/book
 country: Russia

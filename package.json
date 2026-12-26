@@ -21,7 +21,8 @@
     "media:diff": "tsx scripts/mediadb/cli.ts diff",
     "media:stage": "tsx scripts/mediadb/cli.ts stage",
     "media:finish": "tsx scripts/mediadb/cli.ts finish",
-    "media:backfill-country": "tsx scripts/mediadb/cli.ts backfill-country"
+    "media:backfill-country": "tsx scripts/mediadb/cli.ts backfill-country",
+    "media:backfill-dates": "tsx scripts/mediadb/cli.ts backfill-dates"
   },
   "engines": {
     "npm": ">=10.9.2",
@@ -50,6 +51,7 @@
     "cli-spinner": "^0.2.10",
     "d3": "^7.9.0",
     "esbuild-sass-plugin": "^3.3.1",
+    "flatpickr": "^4.6.13",
     "flexsearch": "^0.8.205",
     "github-slugger": "^2.0.0",
     "globby": "^15.0.0",

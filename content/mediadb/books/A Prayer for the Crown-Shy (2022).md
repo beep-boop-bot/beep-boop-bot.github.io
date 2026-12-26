@@ -33,7 +33,7 @@ isbn: 125023624X
 isbn13: "9781250236234"
 released: true
 read: false
-lastRead: ""
+lastRead: "2024-07-30"
 personalRating: 0
 tags: mediaDB/book
 country: United States

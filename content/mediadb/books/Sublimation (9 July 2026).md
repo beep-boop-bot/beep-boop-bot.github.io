@@ -18,7 +18,7 @@ isbn: "1035065568"
 isbn13: "9781035065523"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-06-25"
 personalRating: 0
 tags: mediaDB/book
 ---

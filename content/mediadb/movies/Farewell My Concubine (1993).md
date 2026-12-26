@@ -30,7 +30,7 @@ released: true
 streamingServices: []
 premiere: 10/15/1993
 watched: false
-lastWatched: ""
+lastWatched: "2023-08-16"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: China

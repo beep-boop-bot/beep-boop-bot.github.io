@@ -105,7 +105,7 @@ isbn: "8459912019"
 isbn13: "9781547205257"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-02-12"
 personalRating: 0
 tags: mediaDB/book
 country: France

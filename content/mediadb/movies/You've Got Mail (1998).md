@@ -36,7 +36,7 @@ ageRating: PG
 streamingServices: []
 premiere: 12/18/1998
 watched: false
-lastWatched: ""
+lastWatched: "2025-07-08"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

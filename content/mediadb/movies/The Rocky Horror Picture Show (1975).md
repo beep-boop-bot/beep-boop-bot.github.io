@@ -36,7 +36,7 @@ ageRating: R
 streamingServices: []
 premiere: 09/29/1975
 watched: false
-lastWatched: ""
+lastWatched: "2026-06-28"
 personalRating: 0
 tags: mediaDB/tv/movie
 ---

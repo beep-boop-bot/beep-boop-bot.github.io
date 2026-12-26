@@ -22,7 +22,7 @@ isbn: "1526418266"
 isbn13: "9781526418265"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-12-08"
 personalRating: 0
 tags: mediaDB/book
 ---

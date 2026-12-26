@@ -43,7 +43,7 @@ isbn: "0007200285"
 isbn13: "9780007789955"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-07-08"
 personalRating: 0
 tags: mediaDB/book
 ---

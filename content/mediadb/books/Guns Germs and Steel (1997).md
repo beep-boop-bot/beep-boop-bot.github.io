@@ -93,7 +93,7 @@ isbn: "3596149673"
 isbn13: "9781586638634"
 released: true
 read: false
-lastRead: ""
+lastRead: "2024-02-15"
 personalRating: 0
 tags: mediaDB/book
 ---

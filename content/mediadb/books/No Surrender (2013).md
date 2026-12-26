@@ -20,7 +20,7 @@ isbn: "1612515649"
 isbn13: "9781612515649"
 released: true
 read: false
-lastRead: ""
+lastRead: "2015"
 personalRating: 0
 tags: mediaDB/book
 country: Japan

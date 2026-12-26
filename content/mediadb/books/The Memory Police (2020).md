@@ -26,7 +26,7 @@ isbn: "1529966515"
 isbn13: "9781529966510"
 released: true
 read: false
-lastRead: ""
+lastRead: "2024-05-13"
 personalRating: 0
 tags: mediaDB/book
 country: Japan

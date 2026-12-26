@@ -30,7 +30,7 @@ released: true
 streamingServices: []
 premiere: 06/07/1985
 watched: false
-lastWatched: ""
+lastWatched: "2025-12-29"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

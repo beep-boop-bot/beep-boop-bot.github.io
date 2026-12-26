@@ -18,7 +18,7 @@ isbn: ""
 isbn13: ""
 released: true
 read: false
-lastRead: ""
+lastRead: "2025-12-06"
 personalRating: 0
 tags: mediaDB/book
 ---

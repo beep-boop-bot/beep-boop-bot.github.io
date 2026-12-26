@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 06/24/1987
 watched: false
-lastWatched: ""
+lastWatched: "2023-07-31"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

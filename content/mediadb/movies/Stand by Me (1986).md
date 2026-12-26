@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 08/22/1986
 watched: false
-lastWatched: ""
+lastWatched: "2025-12-09"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

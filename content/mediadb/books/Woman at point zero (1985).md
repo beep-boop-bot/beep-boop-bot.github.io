@@ -35,7 +35,7 @@ isbn: 086232517X
 isbn13: "9780862325176"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-10-21"
 personalRating: 0
 tags: mediaDB/book
 ---

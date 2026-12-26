@@ -28,7 +28,7 @@ isbn: "0399174230"
 isbn13: "9780399174230"
 released: true
 read: false
-lastRead: ""
+lastRead: "2026-10-18"
 personalRating: 0
 tags: mediaDB/book
 country: India

@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 03/31/1999
 watched: false
-lastWatched: ""
+lastWatched: "2025-12-25"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

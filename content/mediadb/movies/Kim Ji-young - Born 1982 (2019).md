@@ -29,7 +29,7 @@ released: true
 streamingServices: []
 premiere: 10/23/2019
 watched: false
-lastWatched: ""
+lastWatched: "2026-03-12"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: South Korea

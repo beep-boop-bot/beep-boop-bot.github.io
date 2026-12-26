@@ -31,7 +31,7 @@ released: true
 streamingServices: []
 premiere: 03/20/2026
 watched: false
-lastWatched: ""
+lastWatched: "2026-03-20"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States

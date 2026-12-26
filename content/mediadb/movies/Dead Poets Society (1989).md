@@ -28,7 +28,7 @@ released: true
 streamingServices: []
 premiere: 06/09/1989
 watched: false
-lastWatched: ""
+lastWatched: "2025-10-20"
 personalRating: 0
 tags: mediaDB/tv/movie
 country: United States
